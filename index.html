@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>簿記1級 174回 逆算表</title>
+<meta name="description" content="日商簿記1級 第174回に向けた12週の逆算表。TAC合格テキスト／トレーニングの実測ページ数から算出した所要時間で、教材3周と過去問を管理する。">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="簿記1級逆算">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-512.png" sizes="512x512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f5; --sheet:#fbfcfe; --sheet2:#e4e9f0; --rule:#cdd6e2; --rule-soft:#dee5ee;
+  --ink:#141b26; --ink2:#4a5768; --ink3:#7d8a9c;
+  --navy:#1d3f6e; --navy-bg:#dde5f2;
+  --shu:#b23a2e;  --shu-bg:#f7e2de;
+  --ocher:#8a6a1f; --ocher-bg:#f3ead2;
+  --moss:#1f6b52; --moss-bg:#d9ece4;
+  --ok:#2d6a4a;   --ok-bg:#dcefe3;
+  --shadow:0 1px 2px rgba(20,27,38,.06), 0 2px 8px rgba(20,27,38,.05);
+  --disp:"Zen Old Mincho","Hiragino Mincho ProN","Songti SC",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:"Roboto Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f131a; --sheet:#171d27; --sheet2:#1f2733; --rule:#2f3a4a; --rule-soft:#242e3b;
+  --ink:#e2e8f1; --ink2:#a3b0c2; --ink3:#6d7b8e;
+  --navy:#7fa8e2; --navy-bg:#1b2942;
+  --shu:#e8837a;  --shu-bg:#3a1f1c;
+  --ocher:#d6ae54; --ocher-bg:#33290f;
+  --moss:#5cc196; --moss-bg:#0f2e24;
+  --ok:#56c48a;   --ok-bg:#12301f;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --paper:#0f131a; --sheet:#171d27; --sheet2:#1f2733; --rule:#2f3a4a; --rule-soft:#242e3b;
+  --ink:#e2e8f1; --ink2:#a3b0c2; --ink3:#6d7b8e;
+  --navy:#7fa8e2; --navy-bg:#1b2942;
+  --shu:#e8837a;  --shu-bg:#3a1f1c;
+  --ocher:#d6ae54; --ocher-bg:#33290f;
+  --moss:#5cc196; --moss-bg:#0f2e24;
+  --ok:#56c48a;   --ok-bg:#12301f;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;
+  font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 90px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;text-wrap:balance}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:12px}
+.mast h1{font-size:clamp(1.15rem,4vw,1.5rem);letter-spacing:.02em}
+.mast .kicker{font-size:.7rem;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;
+  font-family:var(--mono);margin-bottom:4px}
+.dday{display:flex;align-items:baseline;gap:8px}
+.dday .n{font-family:var(--mono);font-size:2.5rem;font-weight:500;line-height:1;color:var(--shu)}
+.dday .u{font-size:.8rem;color:var(--ink2)}
+.dday .d{font-size:.72rem;color:var(--ink3);font-family:var(--mono)}
+
+.mastright{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.syncchip{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--ink2);
+  font-family:var(--mono);background:var(--sheet);border:1px solid var(--rule);
+  border-radius:99px;padding:3px 5px 3px 11px}
+.syncchip .dot{width:7px;height:7px;border-radius:50%;background:var(--ink3);flex:0 0 auto}
+.syncchip[data-m="synced"] .dot{background:var(--ok)}
+.syncchip[data-m="saving"] .dot{background:var(--ocher)}
+.syncchip[data-m="pending"] .dot{background:var(--ocher)}
+.syncchip[data-m="local"] .dot{background:var(--ink3)}
+.syncchip[data-m="conflict"] .dot{background:var(--shu)}
+.btn.tiny{padding:2px 9px;font-size:.7rem;border-radius:99px}
+
+.chiprow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.btn.ghost{border-style:dashed;color:var(--navy);border-color:var(--navy)}
+.btn.upd{background:var(--ocher);color:#fff;border-color:var(--ocher)}
+.syncchip[data-m="offline"] .dot{background:var(--shu)}
+.syncchip[data-m="error"] .dot{background:var(--shu)}
+.syncbox{display:flex;flex-direction:column;gap:7px;background:var(--sheet2);
+  border:1px solid var(--rule);border-radius:3px;padding:11px 12px}
+.flabel{font-size:.7rem;color:var(--ink2);font-family:var(--mono);letter-spacing:.04em}
+.syncbox input{width:100%;padding:6px 8px;border:1px solid var(--rule);border-radius:3px;
+  background:var(--sheet);color:var(--ink);font-family:var(--mono);font-size:.8rem}
+.syncbox input:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+.offline{background:var(--shu);color:#fff;text-align:center;font-size:.76rem;padding:5px 10px;
+  font-family:var(--mono);position:sticky;top:0;z-index:20}
+
+/* ---------- ledger banner ---------- */
+.ledger{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:hidden}
+.ledger .cell{padding:13px 16px;border-right:1px solid var(--rule-soft);display:flex;flex-direction:column;gap:2px}
+.ledger .cell:last-child{border-right:none}
+.ledger .lbl{font-size:.68rem;letter-spacing:.1em;color:var(--ink3);font-family:var(--mono)}
+.ledger .val{font-family:var(--mono);font-size:1.5rem;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.ledger .sub{font-size:.7rem;color:var(--ink2)}
+.ledger .cell.flag{background:var(--shu-bg)} .ledger .cell.flag .val{color:var(--shu)}
+.ledger .cell.good{background:var(--ok-bg)} .ledger .cell.good .val{color:var(--ok)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow);
+  padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.panel > header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);padding-bottom:9px;margin:0}
+.panel h2{font-size:1.02rem}
+.panel .note{font-size:.74rem;color:var(--ink3);line-height:1.55}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.cols>*{min-width:0}
+.panel{min-width:0}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- phase ribbon ---------- */
+.ribbonwrap{overflow-x:auto;margin:0 -2px;padding:0 2px}
+.ribbon{display:grid;grid-template-columns:repeat(12,minmax(46px,1fr));gap:3px;min-width:min(100%,560px)}
+.wk{border:1px solid var(--rule);border-radius:3px;padding:7px 4px 6px;text-align:center;cursor:pointer;
+  background:var(--sheet2);position:relative;transition:border-color .12s,transform .12s}
+.wk:hover{border-color:var(--navy)}
+.wk:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.wk .n{font-family:var(--mono);font-size:.78rem;font-weight:500;display:block;line-height:1.3}
+.wk .dt{font-family:var(--mono);font-size:.56rem;color:var(--ink3);display:block;letter-spacing:-.02em}
+.wk .bar{height:3px;background:var(--rule);border-radius:2px;margin-top:5px;overflow:hidden}
+.wk .bar i{display:block;height:100%;background:var(--ok)}
+.wk[data-ph="1"]{background:var(--navy-bg)}
+.wk[data-ph="2"]{background:var(--ocher-bg)}
+.wk[data-ph="3"]{background:var(--shu-bg)}
+.wk.cur{border-color:var(--ink);border-width:2px;padding:6px 3px 5px}
+.wk.sel{box-shadow:inset 0 0 0 2px var(--navy)}
+.phkey{display:flex;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--ink2)}
+.phkey span{display:flex;align-items:center;gap:5px}
+.phkey i{width:11px;height:11px;border-radius:2px;border:1px solid var(--rule);display:inline-block}
+
+/* ---------- task rows ---------- */
+.tasks{display:flex;flex-direction:column}
+.trow{display:flex;align-items:flex-start;gap:10px;padding:8px 2px;border-bottom:1px solid var(--rule-soft)}
+.trow:last-child{border-bottom:none}
+.trow.done{opacity:.45}
+.trow.done .tt{text-decoration:line-through;text-decoration-color:var(--shu);text-decoration-thickness:1.5px}
+.trow input[type=checkbox]{width:17px;height:17px;margin-top:3px;flex:0 0 auto;accent-color:var(--navy);cursor:pointer}
+.tmain{flex:1;min-width:0}
+.tt{font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.tmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;align-items:center}
+.th{font-family:var(--mono);font-size:.78rem;color:var(--ink2);flex:0 0 auto;padding-top:2px}
+.tag{font-size:.66rem;padding:1px 7px;border-radius:2px;font-weight:500;white-space:nowrap;
+  font-family:var(--mono);letter-spacing:.02em}
+.tag.ko{background:var(--ocher-bg);color:var(--ocher)}
+.tag.sh{background:var(--navy-bg);color:var(--navy)}
+.tag.kk{background:var(--moss-bg);color:var(--moss)}
+.tag.r1{background:var(--sheet2);color:var(--ink2)}
+.tag.r2{background:var(--sheet2);color:var(--ink2);border:1px solid var(--rule)}
+.tag.r3{background:var(--shu-bg);color:var(--shu)}
+.tag.pg{background:transparent;color:var(--ink3);border:1px solid var(--rule)}
+.empty{color:var(--ink3);font-size:.85rem;padding:18px 0;text-align:center}
+
+/* ---------- model dials ---------- */
+.dial{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:.8rem}
+.dial label{color:var(--ink2);line-height:1.35}
+.dial input{width:62px;padding:4px 6px;border:1px solid var(--rule);border-radius:3px;
+  background:var(--sheet2);color:var(--ink);font-family:var(--mono);font-size:.82rem;text-align:right}
+.dial input:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.stat{display:flex;justify-content:space-between;font-size:.82rem;padding:5px 0;border-bottom:1px dotted var(--rule)}
+.stat:last-child{border-bottom:none}
+.stat b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.pbar{height:6px;background:var(--sheet2);border-radius:3px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+
+/* ---------- theme table ---------- */
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:.82rem;min-width:760px}
+th,td{padding:6px 9px;text-align:left;border-bottom:1px solid var(--rule-soft);white-space:nowrap}
+thead th{background:var(--sheet2);font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
+  color:var(--ink2);font-weight:500;position:sticky;top:0;z-index:1;border-bottom:1px solid var(--rule)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.nm{white-space:normal;min-width:190px;line-height:1.35}
+tbody tr:hover{background:var(--sheet2)}
+tr.grp td{background:var(--sheet2);font-family:var(--disp);font-weight:700;font-size:.84rem;
+  border-bottom:1px solid var(--rule);border-top:1px solid var(--rule)}
+td .chk{display:flex;gap:3px;justify-content:flex-end}
+td .chk input{width:15px;height:15px;accent-color:var(--navy);cursor:pointer;margin:0}
+tfoot td{background:var(--sheet2);font-weight:700;border-top:2px solid var(--ink);
+  font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- kakomon grid ---------- */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:5px}
+.kcell{border:1px solid var(--rule);border-radius:3px;padding:6px 4px;text-align:center;cursor:pointer;
+  background:var(--sheet2);font-family:var(--mono);transition:border-color .12s}
+.kcell:hover{border-color:var(--moss)}
+.kcell:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.kcell .r{font-size:.82rem;font-weight:500;display:block}
+.kcell .y{font-size:.58rem;color:var(--ink3);display:block}
+.kcell.pri{background:var(--moss-bg);border-color:var(--moss)}
+.kcell.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.kcell.on .y{color:rgba(255,255,255,.75)}
+
+/* ---------- misc ---------- */
+.btn{background:var(--sheet2);border:1px solid var(--rule);color:var(--ink);border-radius:3px;
+  padding:5px 11px;font-size:.78rem;cursor:pointer;font-family:var(--body)}
+.btn:hover{border-color:var(--navy);color:var(--navy)}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn.warn:hover{border-color:var(--shu);color:var(--shu)}
+.callout{border-left:3px solid var(--shu);background:var(--shu-bg);padding:11px 14px;border-radius:0 3px 3px 0;
+  font-size:.82rem;line-height:1.6}
+.callout b{font-family:var(--disp)}
+.fine{font-size:.72rem;color:var(--ink3);line-height:1.65}
+.fine code{font-family:var(--mono);font-size:.94em;background:var(--sheet2);padding:1px 4px;border-radius:2px}
+/* ---------- 手机 ---------- */
+@media (pointer:coarse){
+  .trow{padding:11px 2px}
+  .trow input[type=checkbox]{width:22px;height:22px;margin-top:1px}
+  .trow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .trow:active{background:var(--sheet2)}
+  td .chk input{width:20px;height:20px}
+  .kcell{padding:9px 4px}
+  .wk{padding:9px 4px 8px}
+  .btn{padding:7px 13px}
+}
+@media (max-width:620px){
+  body{font-size:14.5px}
+  .wrap{padding:14px 12px 70px;gap:14px}
+  .panel{padding:13px 13px;border-radius:3px}
+  .mast{align-items:flex-start;flex-direction:column;gap:10px;padding-bottom:10px}
+  .mastright{align-items:flex-start;width:100%;flex-direction:row;justify-content:space-between;
+    align-items:center}
+  .dday .n{font-size:2rem}
+  .ledger{grid-template-columns:1fr 1fr}
+  .ledger .cell{padding:10px 12px;border-bottom:1px solid var(--rule-soft)}
+  .ledger .val{font-size:1.25rem}
+  .ledger .cell:nth-child(2n){border-right:none}
+  .phkey{font-size:.68rem;gap:8px}
+  .panel > header{padding-bottom:7px}
+  .scrollhint{display:block}
+}
+.scrollhint{display:none;font-size:.68rem;color:var(--ink3);font-family:var(--mono);
+  text-align:right;margin-top:-4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="offline" id="offlineBar" hidden>オフライン — 変更はこの端末に保存され、接続が戻ったら送信される</div>
+<div class="wrap">
+
+  <div class="mast">
+    <div>
+      <div class="kicker">日商簿記1級 · 第174回 · TAC 合格テキスト／トレーニング</div>
+      <h1>逆算表 — 教材3周 ＋ 過去問</h1>
+    </div>
+    <div class="mastright">
+      <div class="chiprow">
+        <button class="btn tiny ghost" id="btnInstall" hidden>ホーム画面に追加</button>
+        <button class="btn tiny upd" id="btnUpdate" hidden>新しい版に更新</button>
+        <div class="syncchip" id="syncChip"><span class="dot"></span><span id="syncTxt">…</span>
+          <button class="btn tiny" id="btnSync">同期</button></div>
+      </div>
+      <div class="dday">
+        <span class="n" id="dN">–</span>
+        <span class="u">日<br><span class="d" id="dD">2026-11-15 (日)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ledger" id="ledger"></div>
+
+  <div class="callout" id="verdict"></div>
+
+  <div class="panel">
+    <header>
+      <h2>12週の逆算</h2>
+      <div class="phkey">
+        <span><i style="background:var(--navy-bg)"></i>Ⅰ 論点再構築（1周目）</span>
+        <span><i style="background:var(--ocher-bg)"></i>Ⅱ 解法定着（2周目）</span>
+        <span><i style="background:var(--shu-bg)"></i>Ⅲ 本試験対応（3周目）</span>
+      </div>
+    </header>
+    <div class="ribbonwrap"><div class="ribbon" id="ribbon"></div></div>
+    <div class="note" id="phaseNote"></div>
+  </div>
+
+  <div class="cols">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="panel">
+        <header>
+          <h2 id="wkTitle">今週</h2>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="note num" id="wkSum"></span>
+            <button class="btn" id="btnNow">今週へ</button>
+          </div>
+        </header>
+        <div class="pbar"><i id="wkBar" style="width:0%"></i></div>
+        <div class="tasks" id="wkTasks"></div>
+      </div>
+
+      <div class="panel">
+        <header>
+          <h2>全68テーマ ページ実測 × 所要時間</h2>
+          <div style="display:flex;gap:6px">
+            <button class="btn" data-flt="all">全部</button>
+            <button class="btn" data-flt="工原">工原</button>
+            <button class="btn" data-flt="商会">商会</button>
+          </div>
+        </header>
+        <div class="note">本文p・問題p・解答pは 手元のPDF15冊のしおりから実測。所要時間はそのページ数に右の係数を掛けた値なので、係数を自分の実績で直せば表全体が追随する。</div>
+        <div class="tblwrap"><table id="tbl"></table></div>
+        <div class="scrollhint">← 横にスクロールで 1・2・3周目の時間 →</div>
+      </div>
+
+      <div class="panel">
+        <header>
+          <h2>過去問 第117〜162回（実物30回）</h2>
+          <span class="note num" id="kkSum"></span>
+        </header>
+        <div class="note">緑枠＝<b>通し推奨の直近9回</b>（第149回以降／Phase Ⅱ・Ⅲで90分×2＋復習）。それ以前は分野別に切って使う。クリックで済チェック。</div>
+        <div class="kgrid" id="kgrid"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="panel">
+        <header><h2>時間モデル</h2></header>
+        <div class="note">この4つの係数が計画全体を決める。1週間走って実績が出たら必ず直すこと — 初期値はあくまで「1級を一度学んだ人の標準速度」。</div>
+        <div class="dial">
+          <label>テキスト通読<br><span class="fine">分／本文1ページ</span></label>
+          <input type="number" id="mT" min="0.5" max="10" step="0.1">
+          <label>トレーニング 1周目<br><span class="fine">分／解答1ページ</span></label>
+          <input type="number" id="m1" min="1" max="20" step="0.5">
+          <label>2周目（△×は全解・○は解法確認）<br><span class="fine">分／解答1ページ</span></label>
+          <input type="number" id="m2" min="0.5" max="15" step="0.5">
+          <label>3周目（×のみ）<br><span class="fine">分／解答1ページ</span></label>
+          <input type="number" id="m3" min="0.2" max="10" step="0.5">
+          <label>週あたり学習時間<br><span class="fine">予備4h/週を含む総枠</span></label>
+          <input type="number" id="mW" min="5" max="80" step="1">
+        </div>
+      </div>
+
+      <div class="panel">
+        <header><h2>内訳</h2></header>
+        <div id="breakdown"></div>
+      </div>
+
+      <div class="panel">
+        <header><h2>進捗</h2></header>
+        <div id="progress"></div>
+      </div>
+
+      <div class="panel">
+        <header><h2>科目バランス</h2></header>
+        <div class="note">工原は分数の50%しかないのに作業量は58%。ここを対称に組むのが典型的な失敗。</div>
+        <div id="balance"></div>
+      </div>
+
+      <div class="panel">
+        <header><h2>削るならこの順</h2></header>
+        <div class="fine" id="trim"></div>
+      </div>
+
+      <div class="panel">
+        <header><h2>同期・データ</h2></header>
+        <div class="fine">進捗はまずこの端末に保存される。他の端末とも共有したい場合だけ、下で
+          GitHub Gist を連携する（無料・追加サービス不要）。</div>
+
+        <div class="syncbox">
+          <label class="flabel" for="ghTok">GitHub トークン（gist スコープのみ）</label>
+          <input type="password" id="ghTok" placeholder="ghp_…" autocomplete="off"
+                 spellcheck="false" data-1p-ignore>
+          <div class="rowbtns">
+            <button class="btn" id="btnLink">連携する</button>
+            <button class="btn" id="btnPull">今すぐ取得</button>
+            <button class="btn" id="btnUnlink">連携解除</button>
+          </div>
+          <div class="fine" id="ghState">未連携 — この端末にのみ保存中</div>
+        </div>
+
+        <div class="rowbtns" style="margin-top:2px">
+          <button class="btn" id="btnExport">書き出し（JSON）</button>
+          <button class="btn" id="btnImport">読み込み</button>
+          <input type="file" id="fileIn" accept="application/json,.json" hidden>
+        </div>
+        <div class="fine">トークンを使いたくなければこの2つで手動同期できる。読み込みは上書きではなく
+          <b>時刻の新しい方を採用</b>して統合する。</div>
+
+        <button class="btn warn" id="btnReset" style="margin-top:6px">全チェックを消す</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <header><h2>この計画の前提と、数字の出どころ</h2></header>
+    <div class="fine" id="method"></div>
+  </div>
+
+</div>
+<script>
+(function(){
+"use strict";
+var THEMES=[["工Ⅰ",1,"総論",14,2,2],["工Ⅰ",2,"原価記録と財務諸表",8,3,8],["工Ⅰ",3,"個別原価計算",6,1,4],["工Ⅰ",4,"材料費会計",28,6,14],["工Ⅰ",5,"労務費会計",24,5,9],["工Ⅰ",6,"経費会計",8,3,6],["工Ⅰ",7,"製造間接費会計",22,9,20],["工Ⅰ",8,"原価の部門別計算（Ⅰ）",22,7,21],["工Ⅰ",9,"原価の部門別計算（Ⅱ）",24,14,47],["工Ⅰ",10,"個別原価計算における仕損",18,7,17],["工Ⅱ",1,"総合原価計算の基礎",22,4,7],["工Ⅱ",2,"仕損・減損が生じる場合の計算",46,15,33],["工Ⅱ",3,"工程別総合原価計算",26,20,65],["工Ⅱ",4,"組別・等級別総合原価計算",26,15,61],["工Ⅱ",5,"連産品の原価計算",16,9,26],["工Ⅱ",6,"標準原価計算の基礎",64,24,67],["工Ⅱ",7,"標準原価計算における仕損・減損",72,25,95],["工Ⅱ",8,"原価差異の会計処理",26,8,22],["工Ⅱ",9,"標準の改訂",4,2,4],["工Ⅱ",10,"本社工場会計",14,5,16],["工Ⅲ",1,"経営管理のための会計情報",2,0,0],["工Ⅲ",2,"直接原価計算",28,12,38],["工Ⅲ",3,"直接標準原価計算",14,8,24],["工Ⅲ",4,"企業予算の編成",18,8,17],["工Ⅲ",5,"原価・営業量・利益関係の分析",30,14,29],["工Ⅲ",6,"最適セールス・ミックスの決定",10,7,18],["工Ⅲ",7,"事業部の業績測定",28,9,12],["工Ⅲ",8,"予算実績差異分析",42,19,44],["工Ⅲ",9,"差額原価収益分析",6,0,0],["工Ⅲ",10,"業務執行上の意思決定",22,26,52],["工Ⅲ",11,"設備投資の意思決定",58,27,56],["工Ⅲ",12,"戦略の策定と遂行のための原価計算",32,19,28],["商Ⅰ",1,"商業簿記・会計学総論",68,10,27],["商Ⅰ",2,"商品売買の会計処理と原価率・利益率",18,3,8],["商Ⅰ",3,"棚卸資産",24,6,20],["商Ⅰ",4,"収益の認識基準",38,6,11],["商Ⅰ",5,"工事契約",12,4,9],["商Ⅰ",6,"割賦販売",6,1,2],["商Ⅰ",7,"委託販売",16,6,16],["商Ⅰ",8,"試用販売",14,2,8],["商Ⅰ",9,"未着品販売",10,2,4],["商Ⅰ",99,"総合問題",0,5,17],["商Ⅱ",1,"税金・税効果会計",32,3,9],["商Ⅱ",2,"現金預金",10,2,5],["商Ⅱ",3,"金銭債権・貸倒引当金",36,6,12],["商Ⅱ",4,"有価証券",40,9,26],["商Ⅱ",5,"外貨換算会計",18,4,11],["商Ⅱ",6,"デリバティブ取引",30,6,16],["商Ⅱ",7,"有形固定資産",60,17,48],["商Ⅱ",8,"リース取引",20,10,17],["商Ⅱ",9,"無形固定資産・投資その他の資産",6,1,4],["商Ⅱ",10,"繰延資産，研究開発費等",12,2,4],["商Ⅱ",11,"引当金",6,2,2],["商Ⅱ",12,"退職給付会計",22,6,11],["商Ⅱ",13,"社債",18,4,15],["商Ⅱ",14,"純資産（資本）",42,6,15],["商Ⅱ",99,"総合問題",0,17,37],["商Ⅲ",1,"本支店会計",28,6,22],["商Ⅲ",2,"企業結合，合併",20,6,11],["商Ⅲ",3,"連結会計（Ⅰ）基礎・資本連結",24,2,5],["商Ⅲ",4,"連結会計（Ⅱ）支配獲得日後",24,2,10],["商Ⅲ",5,"連結会計（Ⅲ）追加取得・一部売却",16,6,17],["商Ⅲ",6,"連結会計（Ⅳ）成果連結・未実現利益",44,12,36],["商Ⅲ",7,"連結会計（Ⅴ）包括利益・退職給付",32,4,19],["商Ⅲ",8,"連結会計（Ⅵ）持分法",14,4,15],["商Ⅲ",9,"株式交換・会社の分割など",32,5,15],["商Ⅲ",10,"外貨建財務諸表項目",22,9,20],["商Ⅲ",11,"キャッシュ・フロー計算書",32,10,54]];
+
+// ---- 過去問：実物30回（1級は6月・11月のみ実施）----
+var KAKO=[[117,"07/11"],[119,"08/06"],[120,"08/11"],[122,"09/06"],[123,"09/11"],[125,"10/06"],
+[126,"10/11"],[128,"11/06"],[129,"11/11"],[131,"12/06"],[132,"12/11"],[134,"13/06"],[135,"13/11"],
+[137,"14/06"],[138,"14/11"],[140,"15/06"],[141,"15/11"],[143,"16/06"],[144,"16/11"],[146,"17/06"],
+[147,"17/11"],[149,"18/06"],[150,"18/11"],[152,"19/06"],[153,"19/11"],[156,"20/11"],[158,"21/06"],
+[159,"21/11"],[161,"22/06"],[162,"22/11"]];
+var TOSHI=149;              // これ以降を「通し」推奨
+var KK_TOSHI=4.5, KK_BUNYA=2.5;  // 1回あたり時間（通し=90分×2+復習 / 分野別=90分+復習）
+
+var EXAM="2026-11-15", W0="2026-08-24", NW=12;
+var PH=[1,1,1,1,1,1,1,2,2,2,3,3];    // 各週のフェーズ
+var PHNOTE={
+ 1:"Ⅰ 論点再構築（第1〜7週）── テキストを通読して論点を立て直し、その場でトレーニングを全問解く。工原と商会を毎週並行させる。ここで積み残すと後段が全部崩れる。",
+ 2:"Ⅱ 解法定着（第8〜10週）── トレーニング2周目。1周目に付けた ○△× のうち △× は全解、○ は解答を見て解法だけ確認。並行して過去問を分野別に。",
+ 3:"Ⅲ 本試験対応（第11〜12週）── × だけ3周目。あとは過去問を90分×2の通しで回し、時間配分と部分点の取り方を固める。新しい論点には手を出さない。"};
+var KEY="boki1_r174_v2", FILE="data/progress.json";
+function now(){return Date.now();}
+
+// 共有される記録：marks は id -> [timestamp, 1|0]（消しも時刻付きで残す＝2台の突き合わせができる）
+function blank(){return {v:2, marks:{}, rate:{t:[2.0,0],p1:[6.5,0],p2:[3.0,0],p3:[1.5,0]}, wk:[36,0]};}
+var S=blank();
+var UI={sel:null, flt:"all"};   // 端末ごとの表示状態（同期しない）
+try{var u=JSON.parse(sessionStorage.getItem(KEY+"_ui")||"null"); if(u)UI=Object.assign(UI,u);}catch(e){}
+function saveUI(){try{sessionStorage.setItem(KEY+"_ui",JSON.stringify(UI));}catch(e){}}
+
+function merge(a,b){          // 各キーごとに新しい時刻の側を採る
+  if(!a)return b; if(!b)return a;
+  var o=blank();
+  Object.keys(a.marks||{}).forEach(function(k){o.marks[k]=a.marks[k];});
+  Object.keys(b.marks||{}).forEach(function(k){
+    var x=o.marks[k], y=b.marks[k];
+    if(!x || (y&&y[0]>x[0])) o.marks[k]=y;});
+  ["t","p1","p2","p3"].forEach(function(k){
+    var x=(a.rate||{})[k], y=(b.rate||{})[k];
+    o.rate[k]= (!x||(y&&y[1]>x[1])) ? (y||o.rate[k]) : x;});
+  var wa=a.wk,wb=b.wk; o.wk=(!wa||(wb&&wb[1]>wa[1]))?(wb||o.wk):wa;
+  return o;
+}
+function readLocal(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
+function writeLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+S=merge(blank(),readLocal());
+
+function isDone(id){var m=S.marks[id];return !!(m&&m[1]);}
+function setMark(id,on){S.marks[id]=[now(),on?1:0];touch();}
+function rateOf(k){return S.rate[k][0];}
+function setRate(k,v){S.rate[k]=[v,now()];touch();}
+function budget(){return S.wk[0];}
+function setBudget(v){S.wk=[v,now()];touch();}
+function touch(){writeLocal();schedulePush();}
+function save(){writeLocal();}
+
+// ---- 日付 ----
+function d(s){return new Date(s+"T00:00:00");}
+function add(s,n){var x=d(s);x.setDate(x.getDate()+n);
+  return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+function md(s){return s.slice(5).replace("-","/");}
+function today(){var x=new Date();
+  return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+function days(a,b){return Math.round((d(b)-d(a))/86400000);}
+var WK=[];for(var i=0;i<NW;i++)WK.push({i:i,ph:PH[i],a:add(W0,i*7),b:add(W0,i*7+6)});
+function curWeek(){var t=today();for(var i=0;i<NW;i++){if(t<=WK[i].b)return i;}return NW-1;}
+
+// ---- 時間モデル ----
+var R={t:2,p1:6.5,p2:3,p3:1.5};
+function hT(x){return x[3]*R.t/60*0.85;}          // 1周目 テキスト（会計基準節は Phase Ⅲ に回すので85%）
+function h1(x){return x[5]*R.p1/60;}
+function h2(x){return x[5]*R.p2/60;}
+function h3(x){return x[5]*R.p3/60;}
+function sub(x){return x[0].charAt(0)==="工"?"工原":"商会";}
+function tid(x,k){return x[0]+"-"+x[1]+"-"+k;}
+function r1(x){return hT(x)+h1(x);}
+
+// ---- 週割り：残容量に対して貪欲に詰める ----
+function pack(items,wks,cap){
+  var out={};wks.forEach(function(w){out[w]=[];});
+  var acc=0,k=0;
+  items.forEach(function(it){
+    if(k<wks.length-1 && acc>0 && acc+it.h/2>cap){k++;acc=0;}
+    out[wks[k]].push(it);acc+=it.h;
+  });
+  return out;
+}
+var ASSIGN={};
+function schedule(){
+  ASSIGN={};for(var i=0;i<NW;i++)ASSIGN[i]=[];
+  var ko=THEMES.filter(function(x){return sub(x)==="工原";});
+  var sh=THEMES.filter(function(x){return sub(x)==="商会";});
+  // Phase Ⅰ: 1周目を 工原/商会 の2本立てで7週に
+  var P1=[0,1,2,3,4,5,6];
+  [[ko,"工原"],[sh,"商会"]].forEach(function(pair){
+    var list=pair[0].map(function(x){return {x:x,k:"r1",h:r1(x)};});
+    var tot=list.reduce(function(s,i){return s+i.h;},0);
+    var p=pack(list,P1,tot/P1.length);
+    P1.forEach(function(w){ASSIGN[w]=ASSIGN[w].concat(p[w]);});
+  });
+  // Phase Ⅱ: 2周目を3週に（工原→商会の順で並べ、週内で混ざる）
+  var P2=[7,8,9];
+  var l2=[];ko.forEach(function(x){l2.push({x:x,k:"r2",h:h2(x)});});
+  sh.forEach(function(x){l2.push({x:x,k:"r2",h:h2(x)});});
+  l2.sort(function(a,b){return THEMES.indexOf(a.x)-THEMES.indexOf(b.x);});
+  var t2=l2.reduce(function(s,i){return s+i.h;},0);
+  var p2=pack(l2,P2,t2/3);P2.forEach(function(w){ASSIGN[w]=ASSIGN[w].concat(p2[w]);});
+  // Phase Ⅲ: 3周目を2週に
+  var P3=[10,11];
+  var l3=THEMES.map(function(x){return {x:x,k:"r3",h:h3(x)};});
+  var t3=l3.reduce(function(s,i){return s+i.h;},0);
+  var p3=pack(l3,P3,t3/2);P3.forEach(function(w){ASSIGN[w]=ASSIGN[w].concat(p3[w]);});
+  // 会計基準・理論：1周目で繰り延べた本文15%分を Phase Ⅲ に
+  var THh=THEMES.reduce(function(s,x){return s+x[3]*R.t/60*0.15;},0);
+  ASSIGN[9].push({th:"商会",k:"th",h:THh*0.55});
+  ASSIGN[10].push({th:"工原",k:"th",h:THh*0.45});
+  // 過去問：第4週から。Ⅰ=分野別、Ⅱ以降=通し（新しい回から）
+  var toshi=KAKO.filter(function(k){return k[0]>=TOSHI;}).slice().reverse();
+  var bunya=KAKO.filter(function(k){return k[0]<TOSHI;}).slice().reverse();
+  var plan=[[3,"b",1],[4,"b",1],[5,"b",2],[6,"b",2],[7,"t",1],[8,"t",1],[9,"t",1],[10,"t",3],[11,"t",3]];
+  plan.forEach(function(p){
+    for(var n=0;n<p[2];n++){
+      var src=p[1]==="t"?toshi:bunya; if(!src.length)continue;
+      var k=src.shift();
+      ASSIGN[p[0]].push({kk:k,k:p[1],h:p[1]==="t"?KK_TOSHI:KK_BUNYA});
+    }
+  });
+}
+
+// ---- 集計 ----
+function totals(){
+  var o={t:0,p1:0,p2:0,p3:0,kk:0,doneH:0,ko:0,sh:0};
+  THEMES.forEach(function(x){
+    var a=hT(x),b=h1(x),c=h2(x),e=h3(x);
+    o.t+=a;o.p1+=b;o.p2+=c;o.p3+=e;
+    var s=a+b+c+e; if(sub(x)==="工原")o.ko+=s;else o.sh+=s;
+    if(isDone(tid(x,"r1")))o.doneH+=a+b;
+    if(isDone(tid(x,"r2")))o.doneH+=c;
+    if(isDone(tid(x,"r3")))o.doneH+=e;
+  });
+  o.th=0;
+  for(var w=0;w<NW;w++)ASSIGN[w].forEach(function(it){
+    if(it.kk){o.kk+=it.h; if(isDone("kk-"+it.kk[0]))o.doneH+=it.h;}
+    if(it.th){o.th+=it.h; if(isDone("th-"+it.th))o.doneH+=it.h;}
+  });
+  o.all=o.t+o.p1+o.p2+o.p3+o.kk+o.th;
+  return o;
+}
+
+// ---- 描画 ----
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function hh(n){return n.toFixed(1)+"h";}
+
+function render(){
+  R={t:rateOf("t"),p1:rateOf("p1"),p2:rateOf("p2"),p3:rateOf("p3")};schedule();
+  var T=totals(), left=Math.max(days(today(),EXAM),0), wkLeft=Math.max(left/7,0.1);
+  var remain=T.all-T.doneH, need=remain/wkLeft, bud=budget();
+
+  $("#dN").textContent=left;
+  $("#dD").textContent=EXAM+"（日）";
+
+  var util=need/bud;
+  $("#ledger").innerHTML=[
+    ["総所要","num",hh(T.all),"教材3周＋過去問"],
+    ["残り","num",hh(remain),"完了 "+hh(T.doneH)+" / "+Math.round(T.doneH/T.all*100)+"%"],
+    ["残り週数","num",wkLeft.toFixed(1)+"週","本試験まで "+left+"日"],
+    ["必要 週あたり",util>1?"flag":(util>0.92?"":"good"),hh(need),"確保できるのは "+bud+"h/週"],
+    ["予備率",util>1?"flag":(util>0.92?"":"good"),Math.round((1-util)*100)+"%","体調・院の課題の吸収余地"]
+  ].map(function(c){
+    return '<div class="cell '+(c[1]==="flag"?"flag":c[1]==="good"?"good":"")+'">'+
+      '<span class="lbl">'+c[0]+'</span><span class="val">'+c[2]+'</span><span class="sub">'+c[3]+'</span></div>';
+  }).join("");
+
+  var v=$("#verdict");
+  if(util>1.0){v.style.borderLeftColor="var(--shu)";v.style.background="var(--shu-bg)";
+    v.innerHTML="<b>入りきらない。</b>必要 "+hh(need)+"/週 に対して確保できるのは "+bud+"h/週。差は週 "+
+      (need-bud).toFixed(1)+"h ＝ 全体で約 "+((need-bud)*wkLeft).toFixed(0)+
+      "h。右下「削るならこの順」から落とすか、週の枠を上げるかの二択。走りながら埋まる差ではない。";}
+  else if(util>0.92){v.style.borderLeftColor="var(--ocher)";v.style.background="var(--ocher-bg)";
+    v.innerHTML="<b>ぎりぎり収まる。</b>必要 "+hh(need)+"/週、枠 "+bud+"h/週で予備は "+
+      Math.round((1-util)*100)+"% しかない。会計大学院の課題や体調で2週落ちたら復帰できないので、"+
+      "Phase Ⅱ に入る時点（10/12）で遅れていたら迷わず削ること。";}
+  else{v.style.borderLeftColor="var(--ok)";v.style.background="var(--ok-bg)";
+    v.innerHTML="<b>収まっている。</b>必要 "+hh(need)+"/週、枠 "+bud+"h/週。予備 "+
+      Math.round((1-util)*100)+"%。この余裕は過去問の回数を増やすのに使うのが一番効く。";}
+
+  // ribbon
+  var cw=curWeek(), sel=UI.sel===null?cw:UI.sel;
+  $("#ribbon").innerHTML=WK.map(function(w){
+    var its=ASSIGN[w.i], tot=its.reduce(function(s,i){return s+i.h;},0);
+    var dn=its.reduce(function(s,i){return s+(isDone(i.kk?("kk-"+i.kk[0]):i.th?("th-"+i.th):tid(i.x,i.k))?i.h:0);},0);
+    return '<button class="wk'+(w.i===cw?" cur":"")+(w.i===sel?" sel":"")+'" data-ph="'+w.ph+'" data-w="'+w.i+'">'+
+      '<span class="n">W'+(w.i+1)+'</span><span class="dt">'+md(w.a)+'</span>'+
+      '<span class="bar"><i style="width:'+(tot?Math.min(100,dn/tot*100):0)+'%"></i></span></button>';
+  }).join("");
+  $("#phaseNote").textContent=PHNOTE[WK[sel].ph];
+  var selBtn=$('.wk.sel');
+  if(selBtn){var rw=$(".ribbonwrap");
+    if(rw.scrollWidth>rw.clientWidth+2){
+      rw.scrollLeft=Math.max(0,selBtn.offsetLeft-(rw.clientWidth-selBtn.offsetWidth)/2);}}
+
+  // week tasks
+  var w=WK[sel], its=ASSIGN[sel];
+  var tot=its.reduce(function(s,i){return s+i.h;},0);
+  var dn=its.reduce(function(s,i){return s+(isDone(i.kk?("kk-"+i.kk[0]):i.th?("th-"+i.th):tid(i.x,i.k))?i.h:0);},0);
+  $("#wkTitle").textContent="第"+(sel+1)+"週　"+md(w.a)+" – "+md(w.b)+(sel===cw?"　（今週）":"");
+  $("#wkSum").textContent=hh(dn)+" / "+hh(tot)+"　枠 "+bud+"h";
+  $("#wkBar").style.width=(tot?dn/tot*100:0)+"%";
+  var KN={r1:"1周目",r2:"2周目",r3:"3周目"};
+  $("#wkTasks").innerHTML=its.length?its.map(function(it){
+    if(it.kk){
+      var id="kk-"+it.kk[0], D=isDone(id);
+      return '<div class="trow'+(D?" done":"")+'"><input type="checkbox" data-id="'+id+'"'+(D?" checked":"")+'>'+
+        '<div class="tmain"><div class="tt">過去問 第'+it.kk[0]+'回（20'+it.kk[1]+'）'+
+        (it.k==="t"?" ── 90分×2 通し＋復習":" ── 分野別（商会 or 工原のみ90分）＋復習")+'</div>'+
+        '<div class="tmeta"><span class="tag kk">過去問</span></div></div>'+
+        '<div class="th">'+hh(it.h)+'</div></div>';
+    }
+    if(it.th){
+      var tid2="th-"+it.th, D2=isDone(tid2);
+      var txt=it.th==="商会"
+        ? "会計学理論 ── 各テーマ末尾の会計基準（収益認識・金融商品・退職給付・減損・資産除去債務・企業結合・連結）を通読し、過去問の理論問題で穴埋め・正誤に慣らす"
+        : "原価計算基準 ── 工Ⅰテーマ01の総論と基準本文を読み直し、原計の理論・語句問題に当てる";
+      return '<div class="trow'+(D2?" done":"")+'"><input type="checkbox" data-id="'+tid2+'"'+(D2?" checked":"")+'>'+
+        '<div class="tmain"><div class="tt">'+txt+'</div>'+
+        '<div class="tmeta"><span class="tag '+(it.th==="工原"?"ko":"sh")+'">'+it.th+'</span>'+
+        '<span class="tag r3">理論</span></div></div><div class="th">'+hh(it.h)+'</div></div>';
+    }
+    var x=it.x, id=tid(x,it.k), D=isDone(id), s=sub(x);
+    var body=it.k==="r1"?"テキスト通読 → トレーニング全問":
+             it.k==="r2"?"トレーニング再解（△×は全解／○は解法確認）":"トレーニング ×のみ";
+    var pg=it.k==="r1"?("本文"+x[3]+"p・解答"+x[5]+"p"):("解答"+x[5]+"p");
+    return '<div class="trow'+(D?" done":"")+'"><input type="checkbox" data-id="'+id+'"'+(D?" checked":"")+'>'+
+      '<div class="tmain"><div class="tt">'+esc(x[0])+' テーマ'+String(x[1]).padStart(2,"0")+'　'+esc(x[2])+'</div>'+
+      '<div class="tmeta"><span class="tag '+(s==="工原"?"ko":"sh")+'">'+s+'</span>'+
+      '<span class="tag '+(it.k==="r3"?"r3":it.k==="r2"?"r2":"r1")+'">'+KN[it.k]+'</span>'+
+      '<span class="tag pg">'+pg+'</span><span style="font-size:.74rem;color:var(--ink3)">'+body+'</span></div></div>'+
+      '<div class="th">'+hh(it.h)+'</div></div>';
+  }).join(""):'<div class="empty">この週に割り当てられたタスクはない。</div>';
+
+  // table
+  var flt=UI.flt, rows=[], last="";
+  THEMES.forEach(function(x){
+    if(flt!=="all"&&sub(x)!==flt)return;
+    if(x[0]!==last){last=x[0];
+      var bk=THEMES.filter(function(y){return y[0]===x[0];});
+      var bh=bk.reduce(function(s,y){return s+hT(y)+h1(y)+h2(y)+h3(y);},0);
+      rows.push('<tr class="grp"><td colspan="8">合格テキスト／トレーニング '+esc(x[0])+
+        '　<span style="font-family:var(--mono);font-weight:400;font-size:.9em;color:var(--ink2)">'+
+        bk.length+'テーマ・3周で '+hh(bh)+'</span></td></tr>');}
+    var tt=hT(x)+h1(x)+h2(x)+h3(x);
+    rows.push('<tr><td class="n" style="color:var(--ink3)">'+String(x[1]).padStart(2,"0")+'</td>'+
+      '<td class="nm">'+esc(x[2])+'</td>'+
+      '<td class="n" style="color:var(--ink3)">'+x[3]+'</td>'+
+      '<td class="n" style="color:var(--ink3)">'+x[4]+'</td>'+
+      '<td class="n" style="color:var(--ink3)">'+x[5]+'</td>'+
+      '<td class="n">'+(hT(x)+h1(x)).toFixed(1)+'</td><td class="n">'+h2(x).toFixed(1)+'</td>'+
+      '<td class="n">'+h3(x).toFixed(1)+'</td><td class="n"><b>'+tt.toFixed(1)+'</b></td>'+
+      '<td><div class="chk">'+["r1","r2","r3"].map(function(k){
+        return '<input type="checkbox" title="'+k+'" data-id="'+tid(x,k)+'"'+(isDone(tid(x,k))?" checked":"")+'>';
+      }).join("")+'</div></td></tr>');
+  });
+  var vis=THEMES.filter(function(x){return flt==="all"||sub(x)===flt;});
+  var f=["hT","h1","h2","h3"].map(function(){return 0;});
+  vis.forEach(function(x){f[0]+=hT(x);f[1]+=h1(x);f[2]+=h2(x);f[3]+=h3(x);});
+  $("#tbl").innerHTML='<thead><tr><th class="n">#</th><th>テーマ</th><th class="n">本文p</th>'+
+    '<th class="n">問題p</th><th class="n">解答p</th><th class="n">1周目h</th><th class="n">2周目h</th>'+
+    '<th class="n">3周目h</th><th class="n">計h</th><th style="text-align:right">1·2·3</th></tr></thead>'+
+    '<tbody>'+rows.join("")+'</tbody>'+
+    '<tfoot><tr><td colspan="2">'+vis.length+'テーマ 合計</td>'+
+    '<td class="n">'+vis.reduce(function(s,x){return s+x[3];},0)+'</td>'+
+    '<td class="n">'+vis.reduce(function(s,x){return s+x[4];},0)+'</td>'+
+    '<td class="n">'+vis.reduce(function(s,x){return s+x[5];},0)+'</td>'+
+    '<td class="n">'+(f[0]+f[1]).toFixed(0)+'</td><td class="n">'+f[2].toFixed(0)+'</td>'+
+    '<td class="n">'+f[3].toFixed(0)+'</td><td class="n">'+(f[0]+f[1]+f[2]+f[3]).toFixed(0)+'</td><td></td></tr></tfoot>';
+  document.querySelectorAll("[data-flt]").forEach(function(b){
+    b.style.borderColor=b.dataset.flt===flt?"var(--navy)":"";
+    b.style.color=b.dataset.flt===flt?"var(--navy)":"";});
+
+  // kakomon
+  var kdone=0;
+  $("#kgrid").innerHTML=KAKO.map(function(k){
+    var on=isDone("kk-"+k[0]); if(on)kdone++;
+    return '<button class="kcell'+(k[0]>=TOSHI?" pri":"")+(on?" on":"")+'" data-kk="'+k[0]+'">'+
+      '<span class="r">第'+k[0]+'回</span><span class="y">20'+k[1]+'</span></button>';
+  }).join("");
+  $("#kkSum").textContent=kdone+" / "+KAKO.length+" 回　計画は9回通し＋6回分野別";
+
+  // side panels
+  $("#breakdown").innerHTML=[
+    ["1周目 テキスト通読",T.t],["1周目 トレーニング全問",T.p1],
+    ["2周目 △×全解・○確認",T.p2],["3周目 ×のみ",T.p3],["会計基準・理論対策",T.th],["過去問（通し9＋分野別6）",T.kk]
+  ].map(function(r){return '<div class="stat"><span>'+r[0]+'</span><b>'+hh(r[1])+'</b></div>';}).join("")+
+   '<div class="stat" style="border-top:2px solid var(--ink);margin-top:5px;padding-top:7px">'+
+   '<span><b style="font-family:var(--disp)">合計</b></span><b>'+hh(T.all)+'</b></div>'+
+   '<div class="stat"><span style="color:var(--ink3)">12週の総枠</span><b style="color:var(--ink3)">'+
+   (bud*NW)+'h</b></div>';
+
+  $("#progress").innerHTML=["r1","r2","r3"].map(function(k,i){
+    var n=THEMES.filter(function(x){return isDone(tid(x,k));}).length;
+    return '<div class="stat"><span>'+["1周目","2周目","3周目"][i]+'</span><b>'+n+' / '+THEMES.length+
+      '　'+Math.round(n/THEMES.length*100)+'%</b></div>'+
+      '<div class="pbar" style="margin-bottom:7px"><i style="width:'+(n/THEMES.length*100)+'%"></i></div>';
+  }).join("")+'<div class="stat"><span>過去問</span><b>'+kdone+' / '+KAKO.length+'</b></div>';
+
+  var tk=T.ko,ts=T.sh,tt=tk+ts;
+  $("#balance").innerHTML=
+    '<div class="stat"><span><span class="tag ko">工原</span> 教材3周</span><b>'+hh(tk)+'　'+Math.round(tk/tt*100)+'%</b></div>'+
+    '<div class="pbar" style="margin-bottom:8px"><i style="width:'+(tk/tt*100)+'%;background:var(--ocher)"></i></div>'+
+    '<div class="stat"><span><span class="tag sh">商会</span> 教材3周</span><b>'+hh(ts)+'　'+Math.round(ts/tt*100)+'%</b></div>'+
+    '<div class="pbar"><i style="width:'+(ts/tt*100)+'%;background:var(--navy)"></i></div>'+
+    '<div class="fine" style="margin-top:9px">配点は 商簿25・会計学25・工簿25・原計25 で各科目10点未満は足切り。'+
+    '工原を後回しにして11月に思い出せない、が一番多い落ち方。毎週かならず両方に触れること。</div>';
+
+  $("#mT").value=R.t;$("#m1").value=R.p1;$("#m2").value=R.p2;$("#m3").value=R.p3;$("#mW").value=bud;
+  renderSync();
+}
+
+// ---- 静的テキスト ----
+$("#trim").innerHTML=
+ '<div style="display:flex;flex-direction:column;gap:7px">'+
+ '<div><b>1.</b> 過去問の通しを 9回 → 6回（−13h）。分野別に振り替えれば論点網羅は落ちない。</div>'+
+ '<div><b>2.</b> 3周目を「2周目で×だった論点だけ」に厳格化（−10〜15h）。全テーマ舐めない。</div>'+
+ '<div><b>3.</b> 2級と重なる 工Ⅰ テーマ01〜03／商Ⅰ テーマ01〜02 は1周目だけで打ち切り（−5h）。</div>'+
+ '<div><b>4.</b> 工Ⅱ テーマ09 標準の改訂（解答4p）・商Ⅱ テーマ11 引当金（同2p）など極小テーマは1周のみ（−3h）。</div>'+
+ '<div style="border-top:1px solid var(--rule);padding-top:7px;color:var(--shu)">'+
+ '<b>削ってはいけない：</b>工Ⅱ テーマ06・07（標準原価計算、2つで34h）と 商Ⅲ 連結（テーマ03〜08、計24h）。'+
+ 'この2ブロックが1級の得点源そのもの。</div></div>';
+
+$("#method").innerHTML=
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">'+
+ '<div><b style="font-family:var(--disp);font-size:.9rem">ページ数は実測</b><br>'+
+ '手元のPDF15冊（テキスト6・トレーニング6・過去問3）のしおりから、テーマごとの本文ページ・問題編ページ・'+
+ '解答編ページを機械的に数えた。本文計1,626p、問題編539p、解答編1,440p、解答用紙450p。'+
+ '元の計画表が全論点を一律1.5hとしていたのに対し、実際のテーマ間の差は<b>50倍以上</b>ある'+
+ '（工Ⅱテーマ07＝解答95p ／ 工Ⅱテーマ09＝解答4p）。</div>'+
+ '<div><b style="font-family:var(--disp);font-size:.9rem">時間は解答編ページに比例させた</b><br>'+
+ '問題の重さは「模範解答が何ページあるか」に最もよく比例する。だから所要時間＝解答編ページ×係数。'+
+ '初期値は 1周目6.5分/p（解く＋丸付け＋直し）、2周目3.0分/p、3周目1.5分/p。'+
+ 'テキストは本文ページ×2.0分（1級を一度学んだ人の再読速度）で、うち会計基準の節はPhase Ⅲの理論対策に回す前提で85%を計上。</div>'+
+ '<div><b style="font-family:var(--disp)">構成を変えた3点</b><br>'+
+ '① 元の計画は「工業を全部→商業を全部」の直列だった。1週目にやった工原を11月まで持たせるのは無理なので'+
+ '<b>毎週並行</b>に変更。<br>'+
+ '② +3日/+7日/+21日の間隔反復を、<b>1周目・2周目・3周目</b>という周回に置き換えた（要望どおり2〜3周）。'+
+ '教材を周回する学習では、日付起点の復習より周回起点のほうが破綻しにくい。<br>'+
+ '③ 商業簿記はⅠ〜Ⅳの4分冊ではなく<b>Ⅰ〜Ⅲの3分冊</b>（Ver.18.0）。特殊商品売買はⅠ、'+
+ '連結はⅢに入っている。過去問も架空の「12回＋あてる模試4回」ではなく、実物の<b>第117〜162回（30回）</b>に差し替えた。</div>'+
+ '<div><b style="font-family:var(--disp)">確認してほしいこと</b><br>'+
+ '・過去問PDFはスキャン画像で目次が読めなかったため、回次と年月の対応は推定（1級は6月・11月のみ実施）。'+
+ '手元のPDFで一度突き合わせを。<br>'+
+ '・係数は「1級を学び終えた人」基準。第1週を走った実績で必ず上書きすること。'+
+ '実測が1周目8分/pなら総所要は約60h増え、その時点で計画は入らなくなる — 早く気づくほど打ち手がある。<br>'+
+ '・会計大学院の秋学期と完全に重なる。週36hは課題の重い週には出ないので、予備4h/週は使い切る前提で。</div></div>';
+
+// ---- イベント ----
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.type==="checkbox"&&t.dataset.id){
+    setMark(t.dataset.id,t.checked);render();return;
+  }
+  if(t.id==="mT"){setRate("t",+t.value||2);render();}
+  if(t.id==="m1"){setRate("p1",+t.value||6.5);render();}
+  if(t.id==="m2"){setRate("p2",+t.value||3);render();}
+  if(t.id==="m3"){setRate("p3",+t.value||1.5);render();}
+  if(t.id==="mW"){setBudget(+t.value||36);render();}
+});
+document.addEventListener("click",function(e){
+  var row=e.target.closest(".trow");
+  if(row && e.target.tagName!=="INPUT" && !e.target.closest("button")){
+    var cb=row.querySelector('input[type=checkbox]');
+    if(cb && !cb.disabled){cb.checked=!cb.checked;
+      cb.dispatchEvent(new Event("change",{bubbles:true}));return;}
+  }
+  var w=e.target.closest("[data-w]"); if(w){UI.sel=+w.dataset.w;saveUI();render();return;}
+  var k=e.target.closest("[data-kk]"); if(k){var id="kk-"+k.dataset.kk;
+    setMark(id,!isDone(id));render();return;}
+  var f=e.target.closest("[data-flt]"); if(f){UI.flt=f.dataset.flt;saveUI();render();return;}
+  if(e.target.id==="btnNow"){UI.sel=curWeek();saveUI();render();return;}
+  if(e.target.id==="btnReset"){
+    if(confirm("全部のチェックを消す。同期先の記録も消える。")){
+      Object.keys(S.marks).forEach(function(k){S.marks[k]=[now(),0];});touch();render();}return;}
+  if(e.target.id==="btnSync"){pushNow();return;}
+});
+
+// ================= 同期：GitHub Gist（任意）＋ローカル =================
+// 進捗は必ず先に localStorage へ書く。Gist は「複数端末で共有したい人だけ」の上乗せ。
+// 送信前に必ず一度取得して統合するので、2台で別々に進めても互いに潰し合わない。
+var GN="boki1-progress.json";
+var GH={tok:"",gid:""};
+try{GH.tok=localStorage.getItem(KEY+"_ghtok")||"";GH.gid=localStorage.getItem(KEY+"_ghgid")||"";}catch(e){}
+function ghSave(){try{
+  localStorage.setItem(KEY+"_ghtok",GH.tok);localStorage.setItem(KEY+"_ghgid",GH.gid);}catch(e){}}
+
+var SYNC={mode:"local",at:0,err:"",busy:false},pushT=null,pendingPush=false;
+
+function gh(path,opts){
+  opts=opts||{};
+  return fetch("https://api.github.com"+path,{
+    method:opts.method||"GET",
+    headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+GH.tok,
+             "X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},
+    body:opts.body?JSON.stringify(opts.body):undefined
+  }).then(function(r){
+    if(!r.ok){return r.text().then(function(t){
+      var e=new Error(t||("HTTP "+r.status));e.status=r.status;throw e;});}
+    return r.json();
+  });
+}
+function ghFindOrCreate(){
+  return gh("/gists?per_page=100").then(function(list){
+    for(var i=0;i<list.length;i++){if(list[i].files&&list[i].files[GN])return list[i].id;}
+    var f={};f[GN]={content:JSON.stringify(S)};
+    return gh("/gists",{method:"POST",body:{
+      description:"簿記1級 逆算表 進捗（自動生成・秘密Gist）",public:false,files:f}})
+      .then(function(g){return g.id;});
+  });
+}
+function ghPull(){
+  if(!GH.tok||!GH.gid)return Promise.resolve(false);
+  return gh("/gists/"+GH.gid).then(function(g){
+    var f=g.files&&g.files[GN];if(!f)return null;
+    if(f.truncated&&f.raw_url)return fetch(f.raw_url).then(function(r){return r.text();});
+    return f.content;
+  }).then(function(txt){
+    if(!txt)return false;
+    var remote;try{remote=JSON.parse(txt);}catch(e){return false;}
+    var before=JSON.stringify(S);
+    S=merge(S,remote);writeLocal();
+    return JSON.stringify(S)!==before;
+  });
+}
+function ghPush(){
+  var f={};f[GN]={content:JSON.stringify(S)};
+  return gh("/gists/"+GH.gid,{method:"PATCH",body:{files:f}});
+}
+
+function schedulePush(){
+  if(GH.tok&&GH.gid&&SYNC.mode!=="saving")SYNC.mode="pending";
+  renderSync();clearTimeout(pushT);pushT=setTimeout(pushNow,3000);
+}
+function pushNow(){
+  clearTimeout(pushT);
+  if(!GH.tok||!GH.gid){SYNC.mode="local";renderSync();return;}
+  if(!navigator.onLine){SYNC.mode="offline";renderSync();return;}
+  if(SYNC.busy){pendingPush=true;return;}
+  SYNC.busy=true;SYNC.mode="saving";renderSync();
+  ghPull().then(function(changed){if(changed)render();return ghPush();})
+    .then(function(){
+      SYNC.busy=false;SYNC.mode="synced";SYNC.at=now();SYNC.err="";renderSync();
+      if(pendingPush){pendingPush=false;schedulePush();}
+    },function(e){
+      SYNC.busy=false;SYNC.mode="error";
+      SYNC.err=e&&e.status===401?"トークンが無効":
+               e&&e.status===403?"権限不足かレート制限":
+               e&&e.status===404?"Gistが見つからない":"通信失敗";
+      renderSync();
+    });
+}
+function pullNow(){
+  if(!GH.tok||!GH.gid){renderSync();return Promise.resolve();}
+  SYNC.mode="saving";renderSync();
+  return ghPull().then(function(changed){
+    SYNC.mode="synced";SYNC.at=now();SYNC.err="";
+    if(changed)render();else renderSync();
+  },function(e){
+    SYNC.mode="error";SYNC.err=e&&e.status===401?"トークンが無効":"取得に失敗";renderSync();
+  });
+}
+
+function hhmm(t){var d=new Date(t);
+  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+function renderSync(){
+  var el=$("#syncChip");if(!el)return;
+  var m=SYNC.mode,txt;
+  if(m==="synced")        txt="同期済 "+hhmm(SYNC.at);
+  else if(m==="saving")   txt="同期中…";
+  else if(m==="pending")  txt="未送信";
+  else if(m==="offline")  txt="オフライン";
+  else if(m==="error")    txt="同期失敗："+SYNC.err;
+  else                    txt="この端末のみ";
+  el.dataset.m=m;$("#syncTxt").textContent=txt;
+  var st=$("#ghState");
+  if(st){st.textContent=GH.tok&&GH.gid
+    ? "連携中 — Gist "+GH.gid.slice(0,8)+"… に保存。同じトークンを他の端末に入れれば同じ記録につながる。"
+    : "未連携 — この端末にのみ保存中";}
+  var tf=$("#ghTok");if(tf&&!tf.dataset.touched)tf.value=GH.tok?"••••••••••••••••":"";
+}
+
+// ---------------- 書き出し／読み込み ----------------
+function doExport(){
+  var blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="boki1-progress-"+todayStr()+".json";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},0);
+}
+function doImport(file){
+  var fr=new FileReader();
+  fr.onload=function(){
+    var o;try{o=JSON.parse(fr.result);}catch(e){alert("JSONとして読めなかった。");return;}
+    if(!o||!o.marks){alert("この逆算表の書き出しファイルではないみたい。");return;}
+    S=merge(S,o);writeLocal();schedulePush();render();
+    alert("統合した。両方の記録のうち、時刻の新しい方を採用している。");
+  };
+  fr.readAsText(file);
+}
+
+// ---------------- Service Worker・インストール・更新 ----------------
+var deferredPrompt=null;
+function standalone(){
+  return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+}
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();deferredPrompt=e;
+  var b=$("#btnInstall");if(b&&!standalone())b.hidden=false;
+});
+window.addEventListener("appinstalled",function(){
+  deferredPrompt=null;var b=$("#btnInstall");if(b)b.hidden=true;
+});
+function showUpdate(reg){
+  var b=$("#btnUpdate");if(!b)return;b.hidden=false;
+  b.onclick=function(){
+    if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});
+    b.disabled=true;b.textContent="更新中…";
+  };
+}
+if("serviceWorker" in navigator){
+  var reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(reloading)return;reloading=true;location.reload();
+  });
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      if(reg.waiting&&navigator.serviceWorker.controller)showUpdate(reg);
+      reg.addEventListener("updatefound",function(){
+        var nw=reg.installing;if(!nw)return;
+        nw.addEventListener("statechange",function(){
+          if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpdate(reg);
+        });
+      });
+      setInterval(function(){reg.update().catch(function(){});},60*60*1000);
+    }).catch(function(){});
+  });
+}
+
+// ---------------- オンライン状態 ----------------
+function netUI(){
+  var bar=$("#offlineBar");if(bar)bar.hidden=navigator.onLine;
+  if(navigator.onLine&&SYNC.mode==="offline")schedulePush();
+}
+window.addEventListener("online",netUI);
+window.addEventListener("offline",function(){
+  netUI();if(SYNC.mode!=="local"){SYNC.mode="offline";renderSync();}});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"){pullNow();}
+  else if(pushT){pushNow();}
+});
+
+// ---------------- 追加のボタン ----------------
+document.addEventListener("click",function(e){
+  var id=e.target.id;
+  if(id==="btnInstall"&&deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){deferredPrompt=null;e.target.hidden=true;});
+    return;
+  }
+  if(id==="btnLink"){
+    var v=($("#ghTok").value||"").trim();
+    if(!v||/^•+$/.test(v)){alert("トークンを貼り付けてから押して。");return;}
+    GH.tok=v;SYNC.mode="saving";renderSync();
+    ghFindOrCreate().then(function(gid){
+      GH.gid=gid;ghSave();
+      $("#ghTok").dataset.touched="";
+      return pullNow().then(function(){schedulePush();});
+    }).catch(function(err){
+      GH.tok="";SYNC.mode="error";
+      SYNC.err=err&&err.status===401?"トークンが無効":"連携に失敗";renderSync();
+    });
+    return;
+  }
+  if(id==="btnPull"){pullNow();return;}
+  if(id==="btnUnlink"){
+    if(!confirm("この端末の連携を解除する。Gist 側の記録は消えない。")){return;}
+    GH.tok="";GH.gid="";ghSave();
+    var tf=$("#ghTok");tf.value="";delete tf.dataset.touched;
+    SYNC.mode="local";renderSync();return;
+  }
+  if(id==="btnExport"){doExport();return;}
+  if(id==="btnImport"){$("#fileIn").click();return;}
+});
+document.addEventListener("input",function(e){
+  if(e.target.id==="ghTok")e.target.dataset.touched="1";
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="fileIn"&&e.target.files&&e.target.files[0]){
+    doImport(e.target.files[0]);e.target.value="";
+  }
+});
+
+// ---------------- 起動 ----------------
+function boot(){
+  render();netUI();
+  if(standalone()){var b=$("#btnInstall");if(b)b.hidden=true;}
+  if(GH.tok&&GH.gid&&navigator.onLine)pullNow();else renderSync();
+}
+boot();
+})();
+
+</script>
+</body>
+</html>

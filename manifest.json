@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "簿記1級 174回 逆算表",
+  "short_name": "簿記1級逆算",
+  "description": "日商簿記1級 第174回に向けた12週の逆算表。TAC合格テキスト／トレーニングの実測ページ数から算出した所要時間で、教材3周と過去問を管理する。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#eef1f5",
+  "theme_color": "#eef1f5",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png",          "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png",          "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
